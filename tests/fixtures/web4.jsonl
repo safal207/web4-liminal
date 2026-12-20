@@ -1,0 +1,6 @@
+{"id":"a1","thread_id":"A","type":"sense","ts":0,"text":"Request received","context":{"source":"demo"}}
+{"id":"b1","thread_id":"B","type":"sense","ts":"2026-01-01T00:00:00Z","text":"Получен запрос"}
+{"id":"a2","thread_id":"A","type":"transition","ts":1,"text":"Review started"}
+{"id":"b2","thread_id":"B","type":"transition","ts":"2026-01-01T00:00:01Z","text":"Review started"}
+{"id":"b3","thread_id":"B","type":"commit","ts":"2026-01-01T00:00:02Z","text":"Review recorded"}
+{"id":"a3","thread_id":"A","type":"commit","ts":2,"text":"Review recorded","actor":"reviewer"}

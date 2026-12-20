@@ -15,6 +15,8 @@ It frames a practical transition from interaction-centric systems to continuity-
 python scripts/validate_repo.py
 ```
 
+For the executable [Web4 event profile and T-Trace → RINSE compatibility tests](spec/README.md), follow the pinned setup and example.
+
 ## What This Repository Is
 
 - A canonical architectural RFC for the **Care Stack**
