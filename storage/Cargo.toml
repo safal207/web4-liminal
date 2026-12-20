@@ -1,0 +1,15 @@
+[package]
+name = "web4-trace-store"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ttm_core = { git = "https://github.com/safal207/ttm-db.git", rev = "eeded6bf5666512a23a7477eb8cda6485dfd173a" }
+liminal-store = { git = "https://github.com/safal207/LiminalDB.git", rev = "cc25a6463c1b58508c7fa492680e5fd457fc45ee" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+tempfile = "3"
+liminal-store = { git = "https://github.com/safal207/LiminalDB.git", rev = "cc25a6463c1b58508c7fa492680e5fd457fc45ee", features = ["durability-test-hooks"] }
