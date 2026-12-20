@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Web4 event v0.1 (T-Trace to RINSE)",
+  "type": "object",
+  "required": ["id", "thread_id", "type", "ts", "text"],
+  "$defs": {"label": {"type": "string", "pattern": "\\S"}},
+  "properties": {
+    "id": {"$ref": "#/$defs/label"},
+    "thread_id": {"$ref": "#/$defs/label"},
+    "type": {"enum": ["sense", "transition", "commit"]},
+    "ts": {
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"}
+      ]
+    },
+    "text": {"$ref": "#/$defs/label"},
+    "actor": {"$ref": "#/$defs/label"},
+    "context": {"type": "object", "properties": {"ttrace_line": false}},
+    "kind": false,
+    "timestamp": false
+  },
+  "additionalProperties": true
+}

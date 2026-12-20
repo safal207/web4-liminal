@@ -16,3 +16,21 @@ jobs:
       - name: Validate repository structure and docs
         run: |
           python scripts/validate_repo.py
+      - uses: actions/checkout@v6
+        with:
+          repository: safal207/T-Trace
+          ref: ff18464b9db6453c5884388272080d8aabe551b4
+          path: .upstream/T-Trace
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: safal207/rinse
+          ref: 3be0d2ceb1440641b141cdb80c82ed118e4186dd
+          path: .upstream/rinse
+          persist-credentials: false
+      - name: Check Web4 compatibility
+        env:
+          WEB4_UPSTREAM: .upstream
+        run: |
+          python -m pip install 'jsonschema[format-nongpl]==4.26.0' pytest
+          python -m pytest -q tests
