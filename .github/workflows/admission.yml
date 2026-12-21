@@ -1,0 +1,47 @@
+name: Web4 admission
+on:
+  pull_request:
+    paths: ['gate/**', '.github/workflows/admission.yml']
+  push:
+    branches: [main]
+    paths: ['gate/**', '.github/workflows/admission.yml']
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: safal207/CaPU
+          ref: a46a8a3300100e27e4b0a78bb3d3796a83c09432
+          path: .upstream/CaPU
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: safal207/Causal-Memory-Layer
+          ref: db8e0512404b0072eae2f4de1d20d61e4aba06fe
+          path: .upstream/CML
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: safal207/pythiaLabs
+          ref: 133724671a6cbc93149013a0dd2109e21ed87b26
+          path: .upstream/pythiaLabs
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          elixir-version: '1.18'
+      - run: python -m pip install PyYAML==6.0.2
+      - run: PYTHONPATH=.upstream/CML python -m unittest discover -s gate -v
