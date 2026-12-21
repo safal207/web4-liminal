@@ -26,3 +26,5 @@ jobs:
       - run: git diff --exit-code -- graph/plasticity.csv
       - run: python graph/hybrid.py
       - run: git diff --exit-code -- graph/hybrid.csv
+      - run: python graph/budget.py
+      - run: git diff --exit-code -- graph/budget.csv
